@@ -45,7 +45,7 @@ services:
     networks:
       - traefik
     volumes:
-      - /pwspool/games/minecraft/minecraft_solo:/app/world:ro
+      - /pwspool/games/minecraft/minecraft_solo/world:/app/world:ro
       - /pwspool/games/minecraft/bluemap_solo/config:/app/config
       - /pwspool/games/minecraft/bluemap_solo/data:/app/data
       - /pwspool/games/minecraft/bluemap_solo/web:/app/web
