@@ -33,7 +33,7 @@ services:
       ICON: https://i.imgur.com/sqjZGql.png
       ENABLE_COMMAND_BLOCK: "false"
       GENERATE_STRUCTURES: "true"
-      MOTD: "\u00A77Pinnerland OneBlock, powered by \u00A75P\u00A79W\u00A75S\u00A77\!"
+      MOTD: "\u00A77Pinnerland OneBlock, powered by \u00A75P\u00A79W\u00A75S\u00A77!"
       PVP: "false"
       ALLOW_FLIGHT: "true"
     labels:
