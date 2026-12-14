@@ -22,6 +22,8 @@ services:
       MODRINTH_PROJECTS: |
         fabricexporter
         spark
+      # Pack marks athena as client-only, but Chipped (server-side) requires it.
+      MODRINTH_FORCE_INCLUDE_FILES: athena
       MEMORY: "2G"
       EULA: "TRUE"
       SERVER_NAME: minecraft_oneblock
