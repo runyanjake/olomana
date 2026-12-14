@@ -24,6 +24,8 @@ services:
         spark
       # Pack marks athena as client-only, but Chipped (server-side) requires it.
       MODRINTH_FORCE_INCLUDE_FILES: athena
+      # mob-ai-tweaks 1.11.6 loads a client-only class at startup and crashes dedicated servers.
+      MODRINTH_EXCLUDE_FILES: mob-ai-tweaks
       MEMORY: "2G"
       EULA: "TRUE"
       SERVER_NAME: minecraft_oneblock
