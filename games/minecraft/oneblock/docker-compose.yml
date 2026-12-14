@@ -23,9 +23,12 @@ services:
       VERSION: "1.21.1"
       MODRINTH_MODPACK: better-oneblock
       MODRINTH_VERSION: cPhipFRo
+      # datapack:one-block is the pack's One Block datapack (v1.3.1). The modpack install drops it in
+      # /data/datapacks, which the server never loads; the datapack: prefix puts it in world/datapacks.
       MODRINTH_PROJECTS: |
         fabricexporter:YcE9H1C5
         spark:cALUj9l1
+        datapack:one-block:zTHMV309
       # The modpack marks athena as client-only, but Chipped (server-side) requires it.
       MODRINTH_FORCE_INCLUDE_FILES: athena
       # mob-ai-tweaks 1.11.6 loads a client-only class at startup and crashes dedicated servers.
