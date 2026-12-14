@@ -12,7 +12,7 @@ services:
     restart: unless-stopped
     networks:
       - metrics
-    ports:
+    ports:  
       - "25568:25565"
       - "25588:25585"
     volumes:
