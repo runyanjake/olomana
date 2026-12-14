@@ -6,7 +6,8 @@ networks:
 
 services:
   minecraft_oneblock:
-    image: itzg/minecraft-server:latest
+    # Minecraft 1.21.1 (this release of the repo) is the newest supported by better-oneblock
+    image: itzg/minecraft-server:2026.12.0-java21
     container_name: minecraft_oneblock
     restart: unless-stopped
     networks:
@@ -18,11 +19,14 @@ services:
       - /pwspool/games/minecraft/minecraft_oneblock:/data
     environment:
       TYPE: MODRINTH
+      # This can't be any more recent because better-oneblock isn't compatible with anything newer.
+      VERSION: "1.21.1"
       MODRINTH_MODPACK: better-oneblock
+      MODRINTH_VERSION: cPhipFRo
       MODRINTH_PROJECTS: |
-        fabricexporter
-        spark
-      # Pack marks athena as client-only, but Chipped (server-side) requires it.
+        fabricexporter:YcE9H1C5
+        spark:cALUj9l1
+      # The modpack marks athena as client-only, but Chipped (server-side) requires it.
       MODRINTH_FORCE_INCLUDE_FILES: athena
       # mob-ai-tweaks 1.11.6 loads a client-only class at startup and crashes dedicated servers.
       MODRINTH_EXCLUDE_FILES: mob-ai-tweaks
@@ -44,7 +48,7 @@ services:
       - "traefik.enable=false"
 
   bluemap_oneblock:
-    image: ghcr.io/bluemap-minecraft/bluemap:latest
+    image: ghcr.io/bluemap-minecraft/bluemap:v5.31
     container_name: bluemap_oneblock
     restart: unless-stopped
     networks:
