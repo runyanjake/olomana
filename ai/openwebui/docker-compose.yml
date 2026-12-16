@@ -17,6 +17,12 @@ services:
       - TZ=UTC
       - WEBUI_URL=${WEBUI_URL}
       - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY}
+      # Use the settings here, not the copies saved in the database. Changes made
+      # in Admin Settings are lost on restart, so make them here instead.
+      - ENABLE_PERSISTENT_CONFIG=false
+      # The site is public and sign-up is open by default, so keep it closed here.
+      - ENABLE_SIGNUP=false
+      - DEFAULT_USER_ROLE=pending
       # Chat: OpenAI-compatible llama.cpp server
       - ENABLE_OLLAMA_API=false
       - ENABLE_OPENAI_API=true
