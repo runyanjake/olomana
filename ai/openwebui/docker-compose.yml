@@ -1,22 +1,39 @@
 networks:
   traefik:
     external: true
+  # Created by ../llama_cpp (llm-server, embed-server). Start that stack first.
+  ai:
+    external: true
 
 services:
   openwebui:
-    image: ghcr.io/open-webui/open-webui:ollama
+    # Plain image: models are served by llama.cpp, so the bundled Ollama isn't needed.
+    image: ghcr.io/open-webui/open-webui:main
     container_name: openwebui
     networks:
       - traefik
+      - ai
     environment:
       - TZ=UTC
-      - OPENWEBUI_MODEL_PATH=/data/models
+      - WEBUI_URL=${WEBUI_URL}
+      - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY}
+      # Chat: OpenAI-compatible llama.cpp server
+      - ENABLE_OLLAMA_API=false
+      - ENABLE_OPENAI_API=true
+      - OPENAI_API_BASE_URL=${LLM_BASE_URL:-http://llm-server:8080/v1}
+      - OPENAI_API_KEY=${LLM_API_KEY:-none}
+      # RAG embeddings: llama.cpp embed-server
+      - RAG_EMBEDDING_ENGINE=openai
+      - RAG_OPENAI_API_BASE_URL=${EMBED_BASE_URL:-http://embed-server:8080/v1}
+      - RAG_OPENAI_API_KEY=${LLM_API_KEY:-none}
+      - RAG_EMBEDDING_MODEL=${EMBED_MODEL:-nomic-embed-text}
     restart: unless-stopped
     volumes:
       - /pwspool/software/openwebui/data:/app/backend/data
     labels:
+      # Container is on two networks; tell Traefik which one to reach it on.
+      - traefik.docker.network=traefik
       - traefik.http.routers.chat.rule=Host(`chat.whitney.rip`)
       - traefik.http.routers.chat.tls=true
       - traefik.http.routers.chat.tls.certresolver=lets-encrypt
       - traefik.http.services.chat.loadbalancer.server.port=8080
-
