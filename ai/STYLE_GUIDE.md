@@ -13,8 +13,9 @@ Chat models are the sections of [`llama_cpp/models.ini`](llama_cpp/models.ini):
 
 | Model | Context | Used by | Notes |
 |---|---|---|---|
-| `llama3.1` | 4096 | news, health | Short prompts with a JSON reply. |
-| `qwen2.5-7b` | 16384 | tobee | Choosing tools. Llama 3.1 looped on the same prompts. |
+| `llama3.1` | 32768 | news, health | Short prompts with a JSON reply. |
+| `qwen2.5-7b` | 32768 | tobee | Choosing tools. Llama 3.1 looped on the same prompts. |
+| `qwen3.5-9b-heretic` | 65536 | Open WebUI, by hand | Refusals removed, so not for apps. Thinks before answering unless told not to. |
 
 ## Configuration
 

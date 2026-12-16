@@ -12,6 +12,8 @@ services:
       - ai
     volumes:
       - ${MODELS_PATH:-/pwspool/software/ai/llama_cpp}:/models
+      # NVMe, for models too big to load quickly from the pool's hard disks.
+      - ${MODELS_NVME_PATH:-/home/jr/models/llama_cpp}:/models-nvme:ro
       - ./models.ini:/models.ini:ro
     environment:
       # Router mode: models and their settings are in models.ini. One at a time
